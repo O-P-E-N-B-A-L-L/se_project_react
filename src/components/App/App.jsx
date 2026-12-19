@@ -19,9 +19,9 @@ function App() {
   const [weatherData, setWeatherData] = useState({
     type: "",
     city: "",
-    temp: { F: 0 },
+    temp: { F: 0, C: 0 },
     condition: "",
-    isDay: "",
+    isDay: true,
   });
   const [formData, setFormData] = useState({
     name: "",
