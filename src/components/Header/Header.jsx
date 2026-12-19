@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import ToggleSwitch from "../ToggleSwitch/ToggleSwitch.jsx";
 
 import "./Header.css";
 import logo from "../../assets/logo.svg";
@@ -50,6 +51,7 @@ function Header({ handleAddClick, weatherData }) {
           type="button"
           onClick={toggleMenuVisibility}
         ></button>
+        <ToggleSwitch />
         <button
           className="header__add-clothes-button"
           type="button"
