@@ -1,7 +1,6 @@
 import "./ModalWithForm.css";
 
-function ModalWithForm({
-  children,
+export default function ModalWithForm({
   title,
   name,
   buttonText,
@@ -9,6 +8,7 @@ function ModalWithForm({
   formHasErrors,
   onClose,
   onSubmit,
+  children,
 }) {
   return (
     <div
@@ -47,5 +47,3 @@ function ModalWithForm({
     </div>
   );
 }
-
-export default ModalWithForm;

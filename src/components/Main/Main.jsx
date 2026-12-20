@@ -5,7 +5,7 @@ import WeatherCard from "../WeatherCard/WeatherCard.jsx";
 import ItemCard from "../ItemCard/ItemCard.jsx";
 import "./Main.css";
 
-function Main({ weatherData, clothingData, handleCardClick }) {
+function Main({ weatherData, clothingItems, handleCardClick }) {
   const { currentTempUnit } = useContext(CurrentTempUnitContext);
   return (
     <main className="main">
@@ -16,7 +16,7 @@ function Main({ weatherData, clothingData, handleCardClick }) {
           &deg;{currentTempUnit} / You may want to wear:
         </p>
         <ul className="cards__list">
-          {clothingData
+          {clothingItems
             .filter((item) => {
               return item.weather === weatherData.type;
             })
