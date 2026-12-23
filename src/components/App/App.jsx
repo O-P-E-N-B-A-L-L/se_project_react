@@ -2,8 +2,8 @@ import { useState, useEffect } from "react";
 import { Routes, Route } from "react-router-dom";
 
 import CurrentTempUnitContext from "../../contexts/CurrentTempUnitContext.jsx";
+import { getItems, addItem, deleteItem } from "../../utils/api.js";
 import { coordinates, apiKey } from "../../utils/constants.js";
-import { defaultClothingItems } from "../../utils/constants.js";
 import Header from "../Header/Header.jsx";
 import Main from "../Main/Main.jsx";
 import Profile from "../Profile/Profile.jsx";
@@ -15,7 +15,7 @@ import "./App.css";
 
 export default function App() {
   const [currentTempUnit, setCurrentTempUnit] = useState("F");
-  const [clothingItems, setClothingItems] = useState(defaultClothingItems);
+  const [clothingItems, setClothingItems] = useState([]);
   const [selectedCard, setSelectedCard] = useState({});
   const [activeModal, setActiveModal] = useState("");
   const [weatherData, setWeatherData] = useState({
@@ -40,8 +40,19 @@ export default function App() {
   };
 
   const handleAddItem = (inputValues) => {
-    // call the fetch function
-    // .then((data) => {...}) includes all the stuff below
+    const newItemData = {
+      name: inputValues.name,
+      imageUrl: inputValues.imageUrl,
+      weather: inputValues.weatherType,
+    };
+
+    addItem(newItemData)
+      .then((data) => {
+        setClothingItems([data, ...clothingItems]);
+        closeActiveModal();
+      })
+      .catch(console.error);
+
     setClothingItems([
       {
         // Don't use the below data
@@ -49,11 +60,23 @@ export default function App() {
         _id: Math.max(...clothingItems.map((item) => item._id), 0) + 1,
         name: inputValues.name,
         weather: inputValues.weatherType,
-        link: inputValues.imageUrl,
+        imageUrl: inputValues.imageUrl,
       },
       ...clothingItems,
     ]);
-    closeActiveModal();
+  };
+
+  const handleDeleteItem = () => {
+    deleteItem(selectedCard._id)
+      .then(() => {
+        setClothingItems(
+          clothingItems.filter((item) => {
+            return item._id !== selectedCard._id;
+          }),
+        );
+        closeActiveModal();
+      })
+      .catch(console.error);
   };
 
   const closeActiveModal = () => {
@@ -65,6 +88,13 @@ export default function App() {
       .then((data) => {
         const filteredData = filterWeatherData(data);
         setWeatherData(filteredData);
+      })
+      .catch(console.error);
+
+    getItems()
+      .then((data) => {
+        data.reverse();
+        setClothingItems(data);
       })
       .catch(console.error);
   }, []);
@@ -122,6 +152,7 @@ export default function App() {
           card={selectedCard}
           isOpen={activeModal === "preview"}
           onClose={closeActiveModal}
+          onDelete={handleDeleteItem}
         />
       </div>
     </CurrentTempUnitContext.Provider>
