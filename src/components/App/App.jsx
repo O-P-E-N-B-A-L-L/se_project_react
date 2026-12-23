@@ -1,15 +1,17 @@
 import { useState, useEffect } from "react";
+import { Routes, Route } from "react-router-dom";
 
-import "./App.css";
 import CurrentTempUnitContext from "../../contexts/CurrentTempUnitContext.jsx";
 import { coordinates, apiKey } from "../../utils/constants.js";
 import { defaultClothingItems } from "../../utils/constants.js";
 import Header from "../Header/Header.jsx";
 import Main from "../Main/Main.jsx";
+import Profile from "../Profile/Profile.jsx";
 import Footer from "../Footer/Footer.jsx";
 import AddItemModal from "../AddItemModal/AddItemModal.jsx";
 import ItemModal from "../ItemModal/ItemModal.jsx";
 import { getWeather, filterWeatherData } from "../../utils/weatherApi.js";
+import "./App.css";
 
 export default function App() {
   const [currentTempUnit, setCurrentTempUnit] = useState("F");
@@ -88,11 +90,27 @@ export default function App() {
       <div className="page">
         <div className="page__content">
           <Header handleAddClick={handleAddClick} weatherData={weatherData} />
-          <Main
-            handleCardClick={handleCardClick}
-            weatherData={weatherData}
-            clothingItems={clothingItems}
-          />
+          <Routes>
+            <Route
+              path="/"
+              element={
+                <Main
+                  handleCardClick={handleCardClick}
+                  weatherData={weatherData}
+                  clothingItems={clothingItems}
+                />
+              }
+            />
+            <Route
+              path="/profile"
+              element={
+                <Profile
+                  handleCardClick={handleCardClick}
+                  clothingItems={clothingItems}
+                />
+              }
+            />
+          </Routes>
           <Footer />
         </div>
         <AddItemModal

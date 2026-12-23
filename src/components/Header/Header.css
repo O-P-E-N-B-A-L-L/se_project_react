@@ -68,6 +68,11 @@
   cursor: pointer;
 }
 
+.header__nav-link {
+  color: #000;
+  text-decoration: none;
+}
+
 .header__user-container {
   display: flex;
   align-items: center;

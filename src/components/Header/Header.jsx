@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { NavLink } from "react-router-dom";
 import ToggleSwitch from "../ToggleSwitch/ToggleSwitch.jsx";
 
 import "./Header.css";
@@ -62,10 +63,12 @@ function Header({ handleAddClick, weatherData }) {
         >
           + Add Clothes
         </button>
-        <div className="header__user-container">
-          <p className="header__username">Terrence Tegegne</p>
-          <img className="header__avatar" src={avatar} alt="Your Avatar" />
-        </div>
+        <NavLink className="header__nav-link" to="profile">
+          <div className="header__user-container">
+            <p className="header__username">Terrence Tegegne</p>
+            <img className="header__avatar" src={avatar} alt="Your Avatar" />
+          </div>
+        </NavLink>
       </div>
     </header>
   );

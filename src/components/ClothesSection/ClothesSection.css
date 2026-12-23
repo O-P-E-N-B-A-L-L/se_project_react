@@ -1,0 +1,52 @@
+.clothes-section {
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px 0 0;
+}
+
+.clothes-section__header {
+  display: flex;
+  gap: 20px;
+}
+
+.clothes-section__header-text {
+  margin: 0;
+}
+
+.clothes-section__header-button {
+  color: #00000099;
+  font-weight: 700;
+  line-height: 100%;
+  padding: 0;
+  background: none;
+  border: none;
+}
+
+.clothes-section__items {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(239px, 325px));
+  column-gap: 20px;
+  row-gap: 20px;
+  justify-content: center;
+  list-style-type: none;
+  margin: 0 0 85px;
+  padding: 0;
+}
+
+@media screen and (max-width: 836px) {
+  .clothes-section__items {
+    grid-template-columns: repeat(2, minmax(239px, 325px));
+  }
+}
+
+@media screen and (max-width: 577px) {
+  .clothes-section__items {
+    grid-template-columns: repeat(2, minmax(164px, 239px));
+    column-gap: 15px;
+    row-gap: 16px;
+  }
+}
